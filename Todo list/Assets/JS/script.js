@@ -1,57 +1,50 @@
 let todoList = [];
 
 //selecting DOM elements
-const inputBox = document.getElementById('Todo-Input');
-const addBtn = document.getElementById('Todo-Button');
-const todoTasks = document.getElementById('Todo-Tasks');
+const inputBox = document.getElementById("Todo-Input");
+const addBtn = document.getElementById("Todo-Button");
+const todoTasks = document.getElementById("Todo-Tasks");
 
 //adding event
-addBtn.addEventListener('click',
-    () => {
+addBtn.addEventListener("click", () => {
+  let taskText = inputBox.value.trim();
 
-        let taskText = inputBox.value;
+  let tasks = {
+    text: taskText,
+    completed: false,
+  };
 
-        let tasks = {
-            text: taskText,
-            completed: false
-        };
+  todoList.push(tasks);
+  todoTasks.style.display = "block";
 
-        todoList.push(tasks);
-        todoTasks.style.display='block';
-        displayTasks();
+  displayTasks();
 
-        inputBox.value = "";
-    }
-);
+  inputBox.value = "";
+});
 
-//displaying tasks
-function displayTasks()
-{
+function displayTasks() {
     todoTasks.innerHTML = "";
 
-    todoList.forEach(tasks => {
-
+    todoList.forEach(task => {
         const li = document.createElement("li");
 
-        const sp = document.createElement("span");
-        sp.textContent = tasks.text;
+        const span = document.createElement("span");
+        span.textContent = task.text;
 
-        const btnDiv = document.createElement("div");
-        btnDiv.className = "buttons";
-
-        const editBtn = document.createElement("button");
-        editBtn.className = "edit-btn";
-        editBtn.textContent = "Edit";
+        const buttons = document.createElement("div");
+        buttons.className = "buttons";
 
         const deleteBtn = document.createElement("button");
-        deleteBtn.className = "delete-btn";
         deleteBtn.textContent = "Delete";
+        deleteBtn.className = "delete-btn";
 
-        btnDiv.append(editBtn, deleteBtn);
+        const editBtn = document.createElement("button");
+        editBtn.textContent = "Edit";
+        editBtn.className = "edit-btn";
 
-        li.append(sp, btnDiv);
+        buttons.append(editBtn, deleteBtn);
+        li.append(span, buttons);
 
-        todoTasks.append(li);
-
+        todoTasks.appendChild(li);
     });
 }

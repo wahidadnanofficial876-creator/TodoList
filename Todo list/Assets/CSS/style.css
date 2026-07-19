@@ -69,12 +69,10 @@ background-color:  #7600DE;
 #Todo-Tasks{
     list-style: none;
     padding: 0;
-    width: 400px;
+    width: 350px;
     
 }
-#Todo-Tasks li span{
-    margin-right: 20px;
-}
+
 #Todo-Tasks li{
     display: flex;
     justify-content: space-between;
@@ -107,6 +105,8 @@ background-color:  #7600DE;
     padding: 8px 14px;
     border-radius: 5px;
     cursor: pointer;
+    
+    
 }
 #Edit-container{
     position: fixed;
