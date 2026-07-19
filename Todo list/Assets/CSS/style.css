@@ -64,13 +64,17 @@ background-color:  #7600DE;
 #Todo-List
 {
     display: flex;
+    
 }
 #Todo-Tasks{
     list-style: none;
     padding: 0;
-    display: none;
+    width: 400px;
+    
 }
-
+#Todo-Tasks li span{
+    margin-right: 20px;
+}
 #Todo-Tasks li{
     display: flex;
     justify-content: space-between;
