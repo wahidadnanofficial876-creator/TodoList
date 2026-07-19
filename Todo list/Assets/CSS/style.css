@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Playpen+Sans:wght@100..800&display=swap');
+*{
+    margin: 0;
+    padding:0 ;
+    box-sizing: border-box;
+}
+body{
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+background-color:  #7600DE;
+}
+#container
+{
+     width: 400px;
+    background: #fff;
+    border-radius: 15px;
+    padding: 35px 30px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    text-align: center;
+    
+}
+#Todo-Heading
+{
+    font-family: "Playfair Display", serif;;
+    font-size: 2rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 25px;
+}
+#Todo-Input
+{
+     width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 16px;
+    outline: none;
+    margin-bottom: 18px;
+}
+#container input:focus
+{
+    border-color: #7600DE;
+}
+#Todo-Button
+{
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    background: #7600DE;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    
+}
+#Todo-Button:hover
+{
+ box-shadow: 0 0 10px #7600DE;
+}
+#Todo-List
+{
+    display: flex;
+}
+#Todo-Tasks{
+    list-style: none;
+    padding: 0;
+    display: none;
+}
+
+#Todo-Tasks li{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: white;
+    padding: 12px 18px;
+    margin-top: 12px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.1);
+}
+
+.buttons{
+    display: flex;
+    gap: 8px;
+}
+
+.edit-btn{
+    background: #8A00FF;
+}
+
+.delete-btn{
+    background: #FF1744;
+}
+
+.edit-btn,
+.delete-btn{
+    border: none;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+#Edit-container{
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    display: none; 
+
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(4px);
+
+    z-index: 1000;
+}
+
+#Edit-Panel{
+    width: 400px;
+    background: white;
+
+    padding: 30px;
+    border-radius: 12px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    box-shadow: 0 15px 35px rgba(0,0,0,.25);
+
+    animation: popup .25s ease;
+}
+
+#Edit-Panel h2{
+    text-align: center;
+    color: #333;
+}
+
+#Edit-Task{
+    width: 100%;
+    padding: 12px 15px;
+
+    border: 1px solid #ccc;
+    border-radius: 6px;
+
+    font-size: 16px;
+    outline: none;
+}
+
+#Edit-Task:focus{
+    border-color: #7600DE;
+}
+
+#Save-button{
+    border: none;
+    padding: 12px;
+
+    border-radius: 6px;
+
+    background: #7600DE;
+    color: white;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: .3s;
+}
+
+#Save-button:hover{
+    background: #5f00d9;
+    box-shadow: 0 0 15px rgba(118,0,222,.5);
+}
+
+@keyframes popup{
+    from{
+        transform: scale(.8);
+        opacity: 0;
+    }
+
+    to{
+        transform: scale(1);
+        opacity: 1;
+    }
+}
