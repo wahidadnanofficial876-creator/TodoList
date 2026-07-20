@@ -10,6 +10,7 @@ addBtn.addEventListener("click", () => {
   let taskText = inputBox.value.trim();
 
   let tasks = {
+    id:todoList.length+1,
     text: taskText,
     completed: false,
   };
@@ -24,7 +25,7 @@ addBtn.addEventListener("click", () => {
 
 function displayTasks() {
     todoTasks.innerHTML = "";
-
+  
     todoList.forEach(task => {
         const li = document.createElement("li");
 
@@ -46,5 +47,12 @@ function displayTasks() {
         li.append(span, buttons);
 
         todoTasks.appendChild(li);
+        deleteBtn.addEventListener('click',(e)=>
+        {
+          todoList=todoList.filter(items=>items.id!==task.id);
+          li.remove();
+        })
+          
     });
+    
 }
