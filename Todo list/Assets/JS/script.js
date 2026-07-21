@@ -1,16 +1,24 @@
 let todoList = [];
+let editId = null;
 
-//selecting DOM elements
 const inputBox = document.getElementById("Todo-Input");
 const addBtn = document.getElementById("Todo-Button");
 const todoTasks = document.getElementById("Todo-Tasks");
+const editPanel = document.getElementById("Edit-container");
+const saveBtn = document.getElementById("Save-button");
+const editInput = document.getElementById("Edit-Task");
 
-//adding event
 addBtn.addEventListener("click", () => {
   let taskText = inputBox.value.trim();
 
+  if (taskText === "")
+  {
+    alert("Enter Tasks")
+    return;
+  }
+
   let tasks = {
-    id:todoList.length+1,
+    id: todoList.length + 1,
     text: taskText,
     completed: false,
   };
@@ -23,36 +31,56 @@ addBtn.addEventListener("click", () => {
   inputBox.value = "";
 });
 
+saveBtn.addEventListener("click", () => {
+  let editTasks = editInput.value.trim();
+
+  let task = todoList.find(item => item.id === editId);
+
+  if (task) {
+    task.text = editTasks;
+  }
+
+  editPanel.style.display = "none";
+  editInput.value = "";
+  editId = null;
+
+  displayTasks();
+});
+
 function displayTasks() {
-    todoTasks.innerHTML = "";
-  
-    todoList.forEach(task => {
-        const li = document.createElement("li");
+  todoTasks.innerHTML = "";
 
-        const span = document.createElement("span");
-        span.textContent = task.text;
+  todoList.forEach(task => {
+    const li = document.createElement("li");
 
-        const buttons = document.createElement("div");
-        buttons.className = "buttons";
+    const span = document.createElement("span");
+    span.textContent = task.text;
 
-        const deleteBtn = document.createElement("button");
-        deleteBtn.textContent = "Delete";
-        deleteBtn.className = "delete-btn";
+    const buttons = document.createElement("div");
+    buttons.className = "buttons";
 
-        const editBtn = document.createElement("button");
-        editBtn.textContent = "Edit";
-        editBtn.className = "edit-btn";
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Delete";
+    deleteBtn.className = "delete-btn";
 
-        buttons.append(editBtn, deleteBtn);
-        li.append(span, buttons);
+    const editBtn = document.createElement("button");
+    editBtn.textContent = "Edit";
+    editBtn.className = "edit-btn";
 
-        todoTasks.appendChild(li);
-        deleteBtn.addEventListener('click',(e)=>
-        {
-          todoList=todoList.filter(items=>items.id!==task.id);
-          li.remove();
-        })
-          
+    buttons.append(editBtn, deleteBtn);
+    li.append(span, buttons);
+
+    todoTasks.appendChild(li);
+
+    deleteBtn.addEventListener("click", () => {
+      todoList = todoList.filter(items => items.id !== task.id);
+      displayTasks();
     });
-    
+
+    editBtn.addEventListener("click", () => {
+      editPanel.style.display = "flex";
+      editInput.value = task.text;
+      editId = task.id;
+    });
+  });
 }
