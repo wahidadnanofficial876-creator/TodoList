@@ -1,4 +1,4 @@
-let todoList = [];
+let todoList = JSON.parse(localStorage.getItem("todoList")) || [];
 let editId = null;
 
 const inputBox = document.getElementById("Todo-Input");
@@ -23,6 +23,7 @@ addBtn.addEventListener("click", () => {
   };
 
   todoList.push(tasks);
+  saveToLocalStorage();
   todoTasks.style.display = "block";
 
   displayTasks();
@@ -37,6 +38,7 @@ saveBtn.addEventListener("click", () => {
 
   if (task) {
     task.text = editTasks;
+    saveToLocalStorage();
   }
 
   editPanel.style.display = "none";
@@ -61,6 +63,7 @@ function displayTasks() {
     span.addEventListener("click", () => {
       task.completed = !task.completed;
       span.classList.toggle("completed");
+      saveToLocalStorage();
     });
     const buttons = document.createElement("div");
     buttons.className = "buttons";
@@ -80,7 +83,9 @@ function displayTasks() {
 
     deleteBtn.addEventListener("click", () => {
       todoList = todoList.filter((items) => items.id !== task.id);
+      saveToLocalStorage();
       displayTasks();
+      
     });
 
     editBtn.addEventListener("click", () => {
@@ -90,3 +95,11 @@ function displayTasks() {
     });
   });
 }
+function saveToLocalStorage() {
+  localStorage.setItem("todoList", JSON.stringify(todoList));
+}
+if (todoList.length > 0) {
+  todoTasks.style.display = "block";
+}
+
+displayTasks();
