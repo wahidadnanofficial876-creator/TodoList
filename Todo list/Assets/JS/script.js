@@ -11,9 +11,8 @@ const editInput = document.getElementById("Edit-Task");
 addBtn.addEventListener("click", () => {
   let taskText = inputBox.value.trim();
 
-  if (taskText === "")
-  {
-    alert("Enter Tasks")
+  if (taskText === "") {
+    alert("Enter Tasks");
     return;
   }
 
@@ -34,7 +33,7 @@ addBtn.addEventListener("click", () => {
 saveBtn.addEventListener("click", () => {
   let editTasks = editInput.value.trim();
 
-  let task = todoList.find(item => item.id === editId);
+  let task = todoList.find((item) => item.id === editId);
 
   if (task) {
     task.text = editTasks;
@@ -50,12 +49,19 @@ saveBtn.addEventListener("click", () => {
 function displayTasks() {
   todoTasks.innerHTML = "";
 
-  todoList.forEach(task => {
+  todoList.forEach((task) => {
     const li = document.createElement("li");
 
     const span = document.createElement("span");
     span.textContent = task.text;
 
+    if (task.completed) {
+      span.classList.add("completed");
+    }
+    span.addEventListener("click", () => {
+      task.completed = !task.completed;
+      span.classList.toggle("completed");
+    });
     const buttons = document.createElement("div");
     buttons.className = "buttons";
 
@@ -73,7 +79,7 @@ function displayTasks() {
     todoTasks.appendChild(li);
 
     deleteBtn.addEventListener("click", () => {
-      todoList = todoList.filter(items => items.id !== task.id);
+      todoList = todoList.filter((items) => items.id !== task.id);
       displayTasks();
     });
 

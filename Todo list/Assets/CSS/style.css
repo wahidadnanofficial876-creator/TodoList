@@ -195,3 +195,8 @@ background-color:  #7600DE;
         opacity: 1;
     }
 }
+.completed
+{
+    text-decoration: line-through;
+    opacity: 0.6;
+}
